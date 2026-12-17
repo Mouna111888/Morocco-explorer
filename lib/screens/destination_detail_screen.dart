@@ -195,8 +195,6 @@ class _FavAction extends StatelessWidget {
         final isFav = favs.contains(id);
         return IconButton(
           icon: Icon(isFav ? Icons.favorite : Icons.favorite_border),
-          onPressed: () {
-            final next = Set<String>.from(favs);
          onPressed: () async {
   await FavoritesService.toggleFavorite(id);
 },
