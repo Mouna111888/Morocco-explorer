@@ -6,6 +6,7 @@ import '../widgets/language_button.dart';
 import '../widgets/zellige.dart';
 import 'preferences_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../services/favorites_service.dart';
 /// Ouvre l'écran de détails d'une destination
 void openDestination(BuildContext context, Destination d) {
   Navigator.push(
@@ -196,13 +197,9 @@ class _FavAction extends StatelessWidget {
           icon: Icon(isFav ? Icons.favorite : Icons.favorite_border),
           onPressed: () {
             final next = Set<String>.from(favs);
-            if (isFav) {
-              next.remove(id);
-            } else {
-              next.add(id);
-            }
-            favoriteIds.value = next;
-          },
+         onPressed: () async {
+  await FavoritesService.toggleFavorite(id);
+},
         );
       },
     );

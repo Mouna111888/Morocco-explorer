@@ -3,6 +3,7 @@ import '../data/destinations_data.dart';
 import '../l10n/app_strings.dart';
 import '../models/destination.dart';
 import 'zellige.dart';
+import '../services/favorites_service.dart';
 
 class DestinationCard extends StatelessWidget {
   final Destination destination;
@@ -115,15 +116,9 @@ class _FavoriteButton extends StatelessWidget {
               isFav ? Icons.favorite : Icons.favorite_border,
               color: kRed,
             ),
-            onPressed: () {
-              final next = Set<String>.from(favs);
-              if (isFav) {
-                next.remove(id);
-              } else {
-                next.add(id);
-              }
-              favoriteIds.value = next;
-            },
+           onPressed: () async {
+  await FavoritesService.toggleFavorite(id);
+},
           ),
         );
       },
