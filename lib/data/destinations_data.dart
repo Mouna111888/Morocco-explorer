@@ -483,3 +483,13 @@ const List<Destination> destinations = [
 
 /// Ids des destinations favorites (partagé dans toute l'app)
 final ValueNotifier<Set<String>> favoriteIds = ValueNotifier<Set<String>>({});
+
+bool isFavoriteDestination(String id) => favoriteIds.value.contains(id);
+
+void toggleFavoriteDestination(String id) {
+  final updated = Set<String>.from(favoriteIds.value);
+  if (!updated.add(id)) {
+    updated.remove(id);
+  }
+  favoriteIds.value = updated;
+}
